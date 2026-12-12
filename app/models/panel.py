@@ -4,9 +4,9 @@ from typing import Optional
 
 class PanelRequest(BaseModel):
     """Request model for generating comic panels"""
-    story_description: str = Field(..., min_length=1, description="The story to convert into panels")
+    story_description: str = Field(..., min_length=1, max_length=2000, description="The story to convert into panels")
     num_panels: int = Field(default=1, ge=1, le=10, description="Number of panels to generate")
-    style: str = Field(default="manga", description="Visual style/theme for the panels")
+    style: str = Field(default="manga", max_length=100, description="Visual style/theme for the panels")
 
     @field_validator('story_description')
     @classmethod
